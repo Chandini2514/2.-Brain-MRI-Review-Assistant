@@ -1,0 +1,387 @@
+:root {
+    color-scheme: light;
+    --mri-page: #f4f9fe;
+    --mri-surface: #ffffff;
+    --mri-surface-soft: #f6faff;
+    --mri-text: #17324d;
+    --mri-text-muted: #435c75;
+    --mri-border: #d5e2ef;
+    --mri-accent: #2563eb;
+    --mri-accent-soft: #eaf3ff;
+    --mri-shadow: 0 3px 12px rgba(23, 50, 77, 0.055);
+}
+
+html,
+body,
+[data-testid="stAppViewContainer"] {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--mri-page) !important;
+    background-image: url("/app/static/brain-healthcare-background.png") !important;
+    background-attachment: fixed;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+section.main [data-testid="stMainBlockContainer"] {
+    max-width: 1440px;
+    padding-top: 1.75rem;
+    padding-bottom: 2.5rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--mri-text) !important;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 3vw, 2.35rem) !important;
+    line-height: 1.2 !important;
+    font-weight: 720 !important;
+}
+
+h2 {
+    font-size: clamp(1.45rem, 2.3vw, 1.82rem) !important;
+    line-height: 1.3 !important;
+    font-weight: 700 !important;
+    margin: 1.35rem 0 0.65rem !important;
+}
+
+h3 {
+    font-size: clamp(1.16rem, 1.9vw, 1.44rem) !important;
+    line-height: 1.35 !important;
+    font-weight: 680 !important;
+    margin: 1.15rem 0 0.55rem !important;
+}
+
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li {
+    color: var(--mri-text);
+    line-height: 1.68;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--mri-text-muted) !important;
+    font-size: 0.93rem;
+    line-height: 1.58;
+}
+
+a {
+    color: #1d4ed8;
+}
+
+.mri-hero {
+    background: var(--mri-surface);
+    border: 1px solid var(--mri-border);
+    border-left: 4px solid var(--mri-accent);
+    border-radius: 14px;
+    margin: 0.35rem 0 0.75rem;
+    padding: 1.35rem 1.55rem;
+    box-shadow: var(--mri-shadow);
+}
+
+.mri-eyebrow {
+    color: #1d4ed8;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.075em;
+    margin: 0 0 0.55rem;
+    text-transform: uppercase;
+}
+
+.mri-hero-copy {
+    color: var(--mri-text);
+    font-size: clamp(1.08rem, 1.8vw, 1.28rem);
+    font-weight: 650;
+    line-height: 1.48;
+    margin: 0;
+    max-width: 54rem;
+}
+
+.mri-hero-note {
+    color: var(--mri-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin: 0.7rem 0 0;
+}
+
+section[data-testid="stSidebar"] {
+    background: #102d4c !important;
+    border-right: 1px solid #294963;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
+    color: #f1f7ff !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    color: #d0deeb !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
+    gap: 0.35rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.85rem;
+    margin: 0;
+    padding: 0.62rem 0.78rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #e7f2fc !important;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(185, 215, 241, 0.12);
+    border-color: rgba(185, 215, 241, 0.18);
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has([role="radio"][aria-checked="true"]),
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: #1c4770;
+    border-color: #4e8ac2;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #75b7f2;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] {
+    border-color: #9ab4cc;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"][aria-checked="true"] {
+    background: #60a5fa;
+    border-color: #bfdbfe;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:focus-within {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+section[data-testid="stSidebar"] hr {
+    border-color: rgba(209, 228, 245, 0.22) !important;
+    margin: 0.9rem 0;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--mri-surface);
+    border: 1px solid var(--mri-border) !important;
+    border-left: 3px solid #9bbce0 !important;
+    border-radius: 12px;
+    box-shadow: var(--mri-shadow);
+}
+
+[data-testid="stMetric"] {
+    background: var(--mri-surface) !important;
+    border: 1px solid var(--mri-border) !important;
+    border-left: 4px solid var(--mri-accent) !important;
+    border-radius: 12px;
+    box-shadow: var(--mri-shadow);
+    padding: 0.95rem 1rem;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--mri-text-muted) !important;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--mri-text) !important;
+    font-size: clamp(1.32rem, 2.1vw, 1.95rem);
+    font-weight: 700;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: var(--mri-surface-soft) !important;
+    border: 1px dashed #86a9ca !important;
+    border-radius: 12px;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover,
+[data-testid="stFileUploaderDropzone"]:focus-within {
+    background: var(--mri-accent-soft) !important;
+    border-color: var(--mri-accent) !important;
+}
+
+.stButton > button,
+.stDownloadButton > button {
+    min-height: 2.65rem;
+    padding: 0.52rem 1rem;
+    border: 1px solid #c5d5e5;
+    border-radius: 9px;
+    font-weight: 620;
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.stButton > button:not([kind="primary"]),
+.stDownloadButton > button:not([kind="primary"]) {
+    background: #ffffff;
+    color: #17324d;
+}
+
+.stButton > button:not([kind="primary"]):hover,
+.stDownloadButton > button:not([kind="primary"]):hover {
+    background: #f0f6fc;
+    border-color: #8eabc8;
+}
+
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.16);
+    color: #ffffff !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button[kind="primary"]:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    box-shadow: 0 3px 9px rgba(37, 99, 235, 0.22);
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.stButton > button:disabled,
+.stDownloadButton > button:disabled {
+    box-shadow: none;
+    opacity: 0.62;
+}
+
+.st-key-open_mri_analysis button,
+.st-key-open_about_project button {
+    min-height: 3rem;
+    padding: 0.68rem 1.15rem;
+    border-radius: 11px;
+    font-size: 0.98rem;
+    font-weight: 650;
+    justify-content: center;
+    text-align: center;
+}
+
+.st-key-open_mri_analysis button[kind="primary"] {
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+}
+
+.st-key-open_mri_analysis button[kind="primary"]:hover {
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.27);
+}
+
+.st-key-open_about_project button:not([kind="primary"]) {
+    background: #f6faff;
+    border-color: #b9cde0;
+    box-shadow: 0 2px 5px rgba(23, 50, 77, 0.06);
+    color: #17324d;
+}
+
+.st-key-open_about_project button:not([kind="primary"]):hover {
+    background: #eaf3ff;
+    border-color: #7197bd;
+    color: #143b61;
+}
+
+.st-key-open_auth_screen_button button:not([kind="primary"]):not(:disabled) {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid #60a5fa !important;
+    border-radius: 10px;
+    background: #2563eb !important;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    color: #ffffff !important;
+    font-weight: 650;
+}
+
+.st-key-open_auth_screen_button button:not([kind="primary"]):not(:disabled):hover {
+    border-color: #93c5fd !important;
+    background: #1d4ed8 !important;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.32);
+}
+
+.st-key-open_auth_screen_button button:not([kind="primary"]):focus-visible {
+    outline: 3px solid #bfdbfe;
+    outline-offset: 2px;
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    overflow: hidden;
+    border: 1px solid var(--mri-border);
+    border-radius: 10px;
+    background: var(--mri-surface);
+    box-shadow: var(--mri-shadow);
+}
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+.mri-footer {
+    border-top: 1px solid var(--mri-border);
+    color: var(--mri-text-muted);
+    font-size: 0.82rem;
+    margin-top: 1.75rem;
+    padding: 1rem 0 0.5rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    section.main [data-testid="stMainBlockContainer"] {
+        padding-top: 1.35rem;
+        padding-bottom: 2rem;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 640px) {
+    [data-testid="stAppViewContainer"] {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    section.main [data-testid="stMainBlockContainer"] {
+        padding: 1rem 1rem 1.75rem;
+    }
+
+    .mri-hero {
+        margin-bottom: 0.75rem;
+        padding: 1.05rem;
+    }
+
+    .mri-hero-copy {
+        font-size: 1.05rem;
+    }
+
+    .stButton > button,
+    .stDownloadButton > button {
+        min-height: 2.8rem;
+    }
+
+    .st-key-open_mri_analysis button,
+    .st-key-open_about_project button {
+        min-height: 2.85rem;
+        padding: 0.62rem 0.9rem;
+        font-size: 0.94rem;
+    }
+}

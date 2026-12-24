@@ -1,0 +1,84 @@
+{
+  "evaluation_type": "validation",
+  "class_names": [
+    "Glioma",
+    "Meningioma",
+    "No Tumor",
+    "Pituitary"
+  ],
+  "classification_report": {
+    "Glioma": {
+      "precision": 0.9293478260869565,
+      "recall": 0.9095744680851063,
+      "f1-score": 0.9193548387096774,
+      "support": 188.0
+    },
+    "Meningioma": {
+      "precision": 0.8901098901098901,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8733153638814016,
+      "support": 189.0
+    },
+    "No Tumor": {
+      "precision": 0.9606986899563319,
+      "recall": 0.9777777777777777,
+      "f1-score": 0.9691629955947136,
+      "support": 225.0
+    },
+    "Pituitary": {
+      "precision": 0.9485981308411215,
+      "recall": 0.9806763285024155,
+      "f1-score": 0.9643705463182898,
+      "support": 207.0
+    },
+    "accuracy": 0.934487021013597,
+    "macro avg": {
+      "precision": 0.932188634248575,
+      "recall": 0.9312928578770392,
+      "f1-score": 0.9315509361260206,
+      "support": 809.0
+    },
+    "weighted avg": {
+      "precision": 0.9338259318410431,
+      "recall": 0.934487021013597,
+      "f1-score": 0.933969951233252,
+      "support": 809.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      171,
+      15,
+      0,
+      2
+    ],
+    [
+      10,
+      162,
+      9,
+      8
+    ],
+    [
+      2,
+      2,
+      220,
+      1
+    ],
+    [
+      1,
+      3,
+      0,
+      203
+    ]
+  ],
+  "dataset_path": "C:\\Users\\chand\\OneDrive\\Desktop\\mars hackathon\\Dataset\\Training",
+  "validation_split": 0.15,
+  "seed": 42,
+  "image_size": [
+    224,
+    224
+  ],
+  "validation_samples": 809,
+  "validation_loss": 0.21912644803524017,
+  "validation_accuracy": 0.9344870448112488
+}

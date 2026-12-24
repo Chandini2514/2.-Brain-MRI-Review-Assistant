@@ -1,0 +1,8 @@
+tensorflow
+numpy
+pandas
+pillow
+matplotlib
+scikit-learn
+streamlit
+reportlab>=4.2,<5

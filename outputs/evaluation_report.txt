@@ -1,0 +1,39 @@
+BRAIN MRI CNN EVALUATION REPORT
+==================================
+
+Dataset: C:\Users\chand\OneDrive\Desktop\mars hackathon\Dataset\Training
+Random seed: 42
+Image size: 224 x 224
+Class order: Glioma, Meningioma, No Tumor, Pituitary
+
+TRAINING (best validation-loss epoch)
+Best epoch: 7
+Training accuracy: 0.959209
+Training loss: 0.112531
+Validation accuracy: 0.934487
+Validation loss: 0.219126
+
+VALIDATION SPLIT
+Samples: 809
+Accuracy: 0.934487
+Loss: 0.219126
+
+INDEPENDENT TEST SPLIT (not used for training or checkpoint selection)
+Samples: 858
+Accuracy: 0.924242
+Loss: 0.246002
+
+Independent test classification report:
+              precision    recall  f1-score   support
+
+      Glioma       0.91      0.87      0.89       198
+  Meningioma       0.84      0.88      0.86       201
+    No Tumor       0.97      0.97      0.97       240
+   Pituitary       0.96      0.97      0.97       219
+
+    accuracy                           0.92       858
+   macro avg       0.92      0.92      0.92       858
+weighted avg       0.93      0.92      0.92       858
+
+Independent test confusion matrix (rows=actual, columns=predicted):
+[[172, 24, 1, 1], [13, 177, 5, 6], [2, 5, 232, 1], [2, 5, 0, 212]]

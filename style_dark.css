@@ -1,0 +1,187 @@
+:root {
+    color-scheme: dark;
+    --mri-page: #0c1a2a;
+    --mri-surface: #142b40;
+    --mri-surface-soft: #142d45;
+    --mri-text: #e7f0fa;
+    --mri-text-muted: #b7cce0;
+    --mri-border: #31506b;
+    --mri-accent: #60a5fa;
+    --mri-accent-soft: #1b3c5a;
+    --mri-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--mri-page) !important;
+    background-image:
+        linear-gradient(rgba(7, 18, 30, 0.92), rgba(7, 18, 30, 0.92)),
+        url("/app/static/brain-healthcare-background.png") !important;
+    background-attachment: fixed;
+    background-position: center top, center top;
+    background-repeat: no-repeat;
+    background-size: cover, cover;
+}
+
+[data-testid="stMain"] {
+    color: var(--mri-text) !important;
+}
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4 {
+    color: #eff6ff !important;
+}
+
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stMain"] [data-testid="stMarkdownContainer"] li {
+    color: #d3e0ed !important;
+}
+
+[data-testid="stMain"] [data-testid="stCaptionContainer"] {
+    color: #b7cce0 !important;
+}
+
+[data-testid="stMain"] a {
+    color: #93c5fd;
+}
+
+.mri-hero {
+    background: var(--mri-surface);
+    border-color: #315777;
+    border-left-color: #60a5fa;
+}
+
+.mri-eyebrow {
+    color: #93c5fd;
+}
+
+.mri-hero-copy {
+    color: #eff6ff;
+}
+
+.mri-hero-note {
+    color: #c4d5e6;
+}
+
+section[data-testid="stSidebar"] {
+    background: #091a2b !important;
+    border-right-color: #27445d;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    color: #e3edf7 !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: rgba(147, 197, 253, 0.12);
+    border-color: rgba(147, 197, 253, 0.22);
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has([role="radio"][aria-checked="true"]),
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: #173a5b;
+    border-color: #46749d;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #75b7f2;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--mri-surface);
+    border-color: #31506b !important;
+    border-left-color: #5282ad !important;
+    box-shadow: var(--mri-shadow);
+}
+
+[data-testid="stMetric"] {
+    background: #142b40 !important;
+    border-color: #31506b !important;
+    border-left-color: #60a5fa !important;
+    box-shadow: var(--mri-shadow);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #b7cce0 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #f1f7ff !important;
+}
+
+[data-testid="stFileUploaderDropzone"] {
+    background: #142d45 !important;
+    border-color: #6ea2d1 !important;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover,
+[data-testid="stFileUploaderDropzone"]:focus-within {
+    background: #1b3c5a !important;
+    border-color: #93c5fd !important;
+}
+
+.stButton > button:not([kind="primary"]),
+.stDownloadButton > button:not([kind="primary"]) {
+    background: #1b3b58;
+    border-color: #416585;
+    color: #eff6ff;
+}
+
+.stButton > button:not([kind="primary"]):hover,
+.stDownloadButton > button:not([kind="primary"]):hover {
+    background: #254a6b;
+    border-color: #75a9d8;
+    color: #ffffff;
+}
+
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {
+    background: #2563eb !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button[kind="primary"]:hover {
+    background: #1d4ed8 !important;
+    border-color: #93c5fd !important;
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+    outline-color: #bfdbfe;
+}
+
+[data-testid="stMain"] .st-key-open_about_project button:not([kind="primary"]) {
+    background: #1b3b58;
+    border-color: #416585;
+    color: #eff6ff;
+}
+
+[data-testid="stMain"] .st-key-open_about_project button:not([kind="primary"]):hover {
+    background: #254a6b;
+    border-color: #75a9d8;
+    color: #ffffff;
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {
+    background: #142b40;
+    border-color: #31506b;
+    box-shadow: var(--mri-shadow);
+}
+
+[data-testid="stAlert"],
+[data-testid="stAlertContainer"] {
+    background: #17334d !important;
+    border-color: #355a78 !important;
+    color: #e7f0fa !important;
+}
+
+[data-testid="stAlertContainer"] p {
+    color: #d7e5f2 !important;
+}
+
+.mri-footer {
+    border-top-color: #31506b;
+    color: #a9bfd4;
+}

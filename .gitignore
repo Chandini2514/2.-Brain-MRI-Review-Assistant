@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+*.db
+*.sqlite
+*.sqlite3
+Dataset/
+
+# Local database
+data/
+
+# Model backup files
+models/*backup*.keras
+
+# Local dataset split information
+outputs/data_split.json
