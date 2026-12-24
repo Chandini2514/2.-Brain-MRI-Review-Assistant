@@ -8,6 +8,7 @@
     --mri-border: #31506b;
     --mri-accent: #60a5fa;
     --mri-accent-soft: #1b3c5a;
+    --mri-background-wash: rgba(7, 18, 30, 0.72);
     --mri-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
 }
 
@@ -87,7 +88,8 @@ section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: var(--mri-surface);
+    background: var(--mri-surface) !important;
+    background-image: none !important;
     border-color: #31506b !important;
     border-left-color: #5282ad !important;
     box-shadow: var(--mri-shadow);

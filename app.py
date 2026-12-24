@@ -1027,7 +1027,7 @@ def render_home(dataset_stats: dict[str, int] | None) -> None:
     st.title("Brain MRI Review Assistant", icon=":material/neurology:")
     st.caption("Educational brain-MRI CNN prototype")
     user = st.session_state.get("authenticated_user")
-    with st.container(border=True):
+    with st.container(key="home_welcome_card", width="stretch"):
         if user is not None:
             display_name = user.get("full_name") or user.get("email") or "there"
             st.subheader("Welcome back", icon=":material/waving_hand:")
@@ -1200,50 +1200,55 @@ def render_home(dataset_stats: dict[str, int] | None) -> None:
             "require manual confirmation that an upload is a brain MRI scan."
         )
 
-    st.subheader("Project objective")
-    st.write(
-        "Demonstrate a transparent, educational workflow around a custom CNN "
-        "trained on four brain-MRI dataset labels, while avoiding unsupported "
-        "medical claims."
-    )
-    st.subheader("How the application works")
-    workflow_columns = st.columns(3)
-    workflow_steps = [
-        ("01 · Dataset", "Review the four labeled categories and training counts."),
-        ("02 · Model", "A custom CNN was trained with 224 × 224 RGB image inputs."),
-        (
-            "03 · Safety",
-            "Manual confirmation is required; the app does not automatically verify MRI content.",
-        ),
-    ]
-    for column, (heading, description) in zip(workflow_columns, workflow_steps):
-        with column.container(border=True):
-            st.markdown(f"**{heading}**")
-            st.caption(description)
+    with st.container(key="home_objective_card", width="stretch"):
+        st.subheader("Project objective")
+        st.write(
+            "Demonstrate a transparent, educational workflow around a custom CNN "
+            "trained on four brain-MRI dataset labels, while avoiding unsupported "
+            "medical claims."
+        )
 
-    st.subheader("Supported MRI categories")
-    render_category_information(dataset_stats)
+    with st.container(key="home_workflow_card", width="stretch"):
+        st.subheader("How the application works")
+        workflow_columns = st.columns(3)
+        workflow_steps = [
+            ("01 · Dataset", "Review the four labeled categories and training counts."),
+            ("02 · Model", "A custom CNN was trained with 224 × 224 RGB image inputs."),
+            (
+                "03 · Safety",
+                "Manual confirmation is required; the app does not automatically verify MRI content.",
+            ),
+        ]
+        for column, (heading, description) in zip(workflow_columns, workflow_steps):
+            with column.container(border=True):
+                st.markdown(f"**{heading}**")
+                st.caption(description)
 
-    st.subheader("Model and project highlights")
-    highlight_columns = st.columns(3)
-    highlights = [
-        (
-            "Saved CNN model",
-            "Preserved in the project; single-image inference requires user confirmation.",
-        ),
-        (
-            "Consistent image preparation",
-            "Uploaded images are converted to RGB and resized to 224 × 224.",
-        ),
-        (
-            "Transparent validation",
-            "Performance is labeled as validation results, not independent test performance.",
-        ),
-    ]
-    for column, (heading, description) in zip(highlight_columns, highlights):
-        with column.container(border=True):
-            st.markdown(f"**{heading}**")
-            st.caption(description)
+    with st.container(key="home_categories_card", width="stretch"):
+        st.subheader("Supported MRI categories")
+        render_category_information(dataset_stats)
+
+    with st.container(key="home_highlights_card", width="stretch"):
+        st.subheader("Model and project highlights")
+        highlight_columns = st.columns(3)
+        highlights = [
+            (
+                "Saved CNN model",
+                "Preserved in the project; single-image inference requires user confirmation.",
+            ),
+            (
+                "Consistent image preparation",
+                "Uploaded images are converted to RGB and resized to 224 × 224.",
+            ),
+            (
+                "Transparent validation",
+                "Performance is labeled as validation results, not independent test performance.",
+            ),
+        ]
+        for column, (heading, description) in zip(highlight_columns, highlights):
+            with column.container(border=True):
+                st.markdown(f"**{heading}**")
+                st.caption(description)
 
     st.warning(DISCLAIMER, icon=":material/health_and_safety:")
     st.subheader("Quick navigation", icon=":material/shortcut:")

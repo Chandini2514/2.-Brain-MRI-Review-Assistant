@@ -8,6 +8,7 @@
     --mri-border: #d5e2ef;
     --mri-accent: #2563eb;
     --mri-accent-soft: #eaf3ff;
+    --mri-background-wash: rgba(248, 252, 255, 0.62);
     --mri-shadow: 0 3px 12px rgba(23, 50, 77, 0.055);
 }
 
@@ -19,11 +20,13 @@ body,
 
 [data-testid="stAppViewContainer"] {
     background-color: var(--mri-page) !important;
-    background-image: url("/app/static/brain-healthcare-background.png") !important;
+    background-image:
+        linear-gradient(var(--mri-background-wash), var(--mri-background-wash)),
+        url("/app/static/brain-healthcare-background.png") !important;
     background-attachment: fixed;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-size: cover;
+    background-position: center top, center top;
+    background-repeat: no-repeat, no-repeat;
+    background-size: cover, cover;
 }
 
 section.main [data-testid="stMainBlockContainer"] {
@@ -111,6 +114,28 @@ a {
     margin: 0.7rem 0 0;
 }
 
+.st-key-home_welcome_card,
+.st-key-home_objective_card,
+.st-key-home_workflow_card,
+.st-key-home_categories_card,
+.st-key-home_highlights_card {
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--mri-surface) !important;
+    border: 1px solid var(--mri-border) !important;
+    border-left: 4px solid var(--mri-accent) !important;
+    border-radius: 14px;
+    box-shadow: var(--mri-shadow);
+    margin: 0.65rem 0 1rem;
+    padding: 0.85rem 1rem;
+}
+
+.st-key-home_workflow_card div[data-testid="stVerticalBlockBorderWrapper"],
+.st-key-home_categories_card div[data-testid="stVerticalBlockBorderWrapper"],
+.st-key-home_highlights_card div[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--mri-surface-soft) !important;
+}
+
 section[data-testid="stSidebar"] {
     background: #102d4c !important;
     border-right: 1px solid #294963;
@@ -176,7 +201,8 @@ section[data-testid="stSidebar"] hr {
 }
 
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: var(--mri-surface);
+    background: var(--mri-surface) !important;
+    background-image: none !important;
     border: 1px solid var(--mri-border) !important;
     border-left: 3px solid #9bbce0 !important;
     border-radius: 12px;
@@ -371,6 +397,15 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
     .mri-hero-copy {
         font-size: 1.05rem;
+    }
+
+    .st-key-home_welcome_card,
+    .st-key-home_objective_card,
+    .st-key-home_workflow_card,
+    .st-key-home_categories_card,
+    .st-key-home_highlights_card {
+        margin: 0.55rem 0 0.85rem;
+        padding: 0.75rem;
     }
 
     .stButton > button,
