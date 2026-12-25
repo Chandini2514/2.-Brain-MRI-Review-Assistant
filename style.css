@@ -30,7 +30,7 @@ body,
 }
 
 section.main [data-testid="stMainBlockContainer"] {
-    max-width: 1440px;
+    max-width: 1320px;
     padding-top: 1.75rem;
     padding-bottom: 2.5rem;
 }
@@ -136,6 +136,15 @@ a {
     background-color: var(--mri-surface-soft) !important;
 }
 
+@media (min-width: 1200px) {
+    section[data-testid="stSidebar"][aria-expanded="true"] {
+        width: 19rem !important;
+        min-width: 19rem !important;
+        max-width: 19rem !important;
+        flex: 0 0 19rem !important;
+    }
+}
+
 section[data-testid="stSidebar"] {
     background: #102d4c !important;
     border-right: 1px solid #294963;
@@ -227,7 +236,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 
 [data-testid="stMetricValue"] {
     color: var(--mri-text) !important;
-    font-size: clamp(1.32rem, 2.1vw, 1.95rem);
+    font-size: clamp(1.18rem, 1.6vw, 1.55rem);
     font-weight: 700;
 }
 

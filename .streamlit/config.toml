@@ -1,7 +1,7 @@
 [theme]
 base = "light"
 primaryColor = "#2563EB"
-backgroundColor = "#E4F0FC"
+backgroundColor = "#F4F9FE"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#17324D"
 borderColor = "#D8E5F2"
@@ -12,12 +12,12 @@ showWidgetBorder = true
 chartCategoricalColors = ["#2563EB", "#0F766E", "#7C3AED", "#D97706"]
 
 [theme.sidebar]
-backgroundColor = "#EDF6FF"
-secondaryBackgroundColor = "#F8FBFF"
-textColor = "#17324D"
-borderColor = "#D3E3F2"
-primaryColor = "#1D4ED8"
-linkColor = "#1D4ED8"
+backgroundColor = "#102D4C"
+secondaryBackgroundColor = "#173A5B"
+textColor = "#F1F7FF"
+borderColor = "#294963"
+primaryColor = "#2563EB"
+linkColor = "#93C5FD"
 
 [server]
 enableStaticServing = true

@@ -8,14 +8,14 @@
     --mri-border: #31506b;
     --mri-accent: #60a5fa;
     --mri-accent-soft: #1b3c5a;
-    --mri-background-wash: rgba(7, 18, 30, 0.72);
+    --mri-background-wash: rgba(7, 18, 30, 0.80);
     --mri-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
 }
 
 [data-testid="stAppViewContainer"] {
     background-color: var(--mri-page) !important;
     background-image:
-        linear-gradient(rgba(7, 18, 30, 0.92), rgba(7, 18, 30, 0.92)),
+        linear-gradient(var(--mri-background-wash), var(--mri-background-wash)),
         url("/app/static/brain-healthcare-background.png") !important;
     background-attachment: fixed;
     background-position: center top, center top;

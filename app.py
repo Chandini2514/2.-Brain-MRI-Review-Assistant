@@ -1,3 +1,9 @@
+import os
+
+os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+
+import hashlib
 import json
 import logging
 import sqlite3
@@ -30,6 +36,7 @@ from database import (
     save_prediction,
 )
 from explainability import generate_gradcam
+from inference import predict_images
 from pdf_report import MANUAL_CONFIRMATION_NOTE, build_prediction_pdf
 
 
@@ -182,34 +189,7 @@ def read_uploaded_image(uploaded_file) -> Image.Image:
 
 
 def predict_image(model: tf.keras.Model, image: Image.Image) -> dict:
-    resized_image = image.resize(IMAGE_SIZE, resample=Image.Resampling.BILINEAR)
-    image_array = np.asarray(resized_image, dtype=np.float32)
-    predictions = np.asarray(
-        model.predict(np.expand_dims(image_array, axis=0), verbose=0)[0],
-        dtype=np.float64,
-    )
-
-    if predictions.shape != (len(CLASS_NAMES),):
-        raise ValueError("The model returned an unexpected number of class scores.")
-    if not np.all(np.isfinite(predictions)):
-        raise ValueError("The model returned non-finite class scores.")
-    if not np.isclose(np.sum(predictions), 1.0, atol=1e-3):
-        raise ValueError("The model output was not a valid probability distribution.")
-
-    predicted_index = int(np.argmax(predictions))
-    alternative_scores = predictions.copy()
-    alternative_scores[predicted_index] = -np.inf
-    alternative_index = int(np.argmax(alternative_scores))
-    return {
-        "predicted_class": CLASS_NAMES[predicted_index],
-        "confidence": float(predictions[predicted_index]),
-        "alternative_class": CLASS_NAMES[alternative_index],
-        "alternative_score": float(predictions[alternative_index]),
-        "score_gap": float(
-            predictions[predicted_index] - predictions[alternative_index]
-        ),
-        "probabilities": predictions.tolist(),
-    }
+    return predict_images(model, [image], CLASS_NAMES, IMAGE_SIZE)[0]
 
 
 def add_score_comparison(report_row: dict, probabilities: list[float]) -> None:
@@ -1013,6 +993,7 @@ def reset_analysis() -> None:
 def clear_batch_result() -> None:
     st.session_state["batch_analysis_results"] = []
     st.session_state["batch_analysis_errors"] = []
+    st.session_state["batch_saved_result_keys_by_user"] = {}
 
 
 def go_to_analysis() -> None:
@@ -1048,8 +1029,8 @@ def render_home(dataset_stats: dict[str, int] | None) -> None:
             <p class="mri-eyebrow">Educational research prototype</p>
             <p class="mri-hero-copy">
                 A guided workspace for a trained CNN and its four dataset
-                categories. Single-image predictions are available after
-                manual confirmation that the upload is a brain MRI scan.
+                categories. Single-image and batch predictions require manual
+                confirmation that each upload is a brain MRI scan.
             </p>
             <p class="mri-hero-note">
                 MRI image verification is not currently available. Manual
@@ -1088,19 +1069,19 @@ def render_home(dataset_stats: dict[str, int] | None) -> None:
             border=True,
         )
         st.metric(
-            "Model architecture",
+            "Model",
             "Custom CNN",
             icon=":material/neurology:",
             border=True,
         )
         st.metric(
-            "Input image dimensions",
-            "224 × 224 × 3",
+            "Input size",
+            "224 x 224 x 3",
             icon=":material/photo_size_select_large:",
             border=True,
         )
         st.metric(
-            "My saved predictions",
+            "Saved predictions",
             (
                 f"{saved_prediction_count:,}"
                 if saved_prediction_count is not None
@@ -1234,7 +1215,7 @@ def render_home(dataset_stats: dict[str, int] | None) -> None:
         highlights = [
             (
                 "Saved CNN model",
-                "Preserved in the project; single-image inference requires user confirmation.",
+                "Preserved in the project; each image must be manually confirmed before inference.",
             ),
             (
                 "Consistent image preparation",
@@ -1274,9 +1255,8 @@ def render_home(dataset_stats: dict[str, int] | None) -> None:
 def render_batch_analysis() -> None:
     with st.expander("Analyze multiple images", icon=":material/library_add:"):
         st.write(
-            "Batch predictions are not available in this demo because each "
-            "image needs its own manual confirmation. Use the single-image "
-            "workflow below to confirm and analyze one upload at a time."
+            "Upload several images, preview each one, and confirm each file "
+            "individually before analyzing the confirmed images together."
         )
         uploaded_files = st.file_uploader(
             "Choose MRI images",
@@ -1287,11 +1267,264 @@ def render_batch_analysis() -> None:
             help="Select multiple JPG, JPEG, or PNG images.",
         )
         if uploaded_files:
-            st.warning(MRI_VERIFICATION_WARNING, icon=":material/image_not_supported:")
-            st.info(
-                "These batch files are not scored. Use the single-image uploader "
-                "to confirm each image before requesting a demonstration prediction."
+            st.caption(
+                "MRI type is not automatically verified. Unreadable and "
+                "unconfirmed files will not be analyzed."
             )
+            confirmed_images = []
+            for index, uploaded_file in enumerate(uploaded_files):
+                file_digest = hashlib.sha256(uploaded_file.getvalue()).hexdigest()[:16]
+                try:
+                    image = read_uploaded_image(uploaded_file)
+                except (
+                    UnidentifiedImageError,
+                    Image.DecompressionBombError,
+                    OSError,
+                    ValueError,
+                ) as error:
+                    st.error(f"{uploaded_file.name} could not be opened: {error}")
+                    continue
+
+                with st.container(border=True):
+                    preview_column, details_column = st.columns([1, 3])
+                    with preview_column:
+                        st.image(
+                            image,
+                            caption=uploaded_file.name,
+                            width=180,
+                        )
+                    with details_column:
+                        st.write(f"**{uploaded_file.name}**")
+                        st.caption(
+                            f"Image dimensions: {image.width} × {image.height} pixels"
+                        )
+                        confirmed = st.checkbox(
+                            "I confirm this file is a brain MRI scan.",
+                            key=f"batch_confirm_{index}_{file_digest}",
+                            on_change=clear_batch_result,
+                        )
+                if confirmed:
+                    confirmed_images.append(
+                        {
+                            "filename": uploaded_file.name,
+                            "image": image,
+                        }
+                    )
+
+            if not MODEL_PATH.is_file():
+                st.error(f"The trained model file was not found at `{MODEL_PATH}`.")
+            elif not confirmed_images:
+                st.info("Confirm at least one readable image to enable batch analysis.")
+
+            if st.button(
+                "Analyze confirmed images",
+                type="primary",
+                icon=":material/analytics:",
+                width="stretch",
+                key="analyze_batch_images_button",
+                disabled=not confirmed_images or not MODEL_PATH.is_file(),
+            ):
+                st.session_state["batch_analysis_results"] = []
+                st.session_state["batch_analysis_errors"] = []
+                try:
+                    with st.spinner(
+                        f"Analyzing {len(confirmed_images)} confirmed image(s)..."
+                    ):
+                        model = load_model(str(MODEL_PATH))
+                        predictions = predict_images(
+                            model,
+                            [item["image"] for item in confirmed_images],
+                            CLASS_NAMES,
+                            IMAGE_SIZE,
+                        )
+                    timestamp = datetime.now().astimezone().isoformat(
+                        timespec="seconds"
+                    )
+                    for item, result in zip(confirmed_images, predictions):
+                        result["filename"] = item["filename"]
+                        result["image_dimensions"] = (
+                            item["image"].width,
+                            item["image"].height,
+                        )
+                        result["review_status"] = MANUAL_CONFIRMATION_NOTE
+                        result["timestamp"] = timestamp
+                    st.session_state["batch_analysis_results"] = predictions
+                except (
+                    BadZipFile,
+                    OSError,
+                    ValueError,
+                    tf.errors.OpError,
+                ) as error:
+                    st.session_state["batch_analysis_errors"] = [
+                        f"Batch image analysis could not be completed: {error}"
+                    ]
+
+            for error in st.session_state.get("batch_analysis_errors", []):
+                st.error(error)
+
+            results = st.session_state.get("batch_analysis_results", [])
+            if results:
+                st.subheader("Batch prediction results")
+                category_counts = pd.Series(
+                    [result["predicted_class"] for result in results]
+                ).value_counts()
+                summary_columns = st.columns(3)
+                summary_columns[0].metric("Images analyzed", len(results))
+                summary_columns[1].metric(
+                    "Average top model score",
+                    f"{np.mean([result['confidence'] for result in results]) * 100:.2f}%",
+                    help="Mean of the highest model output scores; this is not clinical certainty.",
+                )
+                summary_columns[2].metric(
+                    "Most frequent category",
+                    category_counts.index[0],
+                    help=f"Predicted for {int(category_counts.iloc[0])} image(s) in this batch.",
+                )
+                st.caption(
+                    "These are educational model outputs, not diagnoses. "
+                    "Results are shown for this session and are not saved to "
+                    "Prediction History automatically."
+                )
+                st.dataframe(
+                    pd.DataFrame(
+                        [
+                            {
+                                "Image": result["filename"],
+                                "Dimensions": (
+                                    f"{result['image_dimensions'][0]} × "
+                                    f"{result['image_dimensions'][1]}"
+                                ),
+                                "Predicted category": result["predicted_class"],
+                                "Confidence (%)": round(
+                                    result["confidence"] * 100, 2
+                                ),
+                            }
+                            for result in results
+                        ]
+                    ),
+                    hide_index=True,
+                    width="stretch",
+                )
+                csv_rows = []
+                for result in results:
+                    row = {
+                        "Image": result["filename"],
+                        "Dimensions": (
+                            f"{result['image_dimensions'][0]} x "
+                            f"{result['image_dimensions'][1]}"
+                        ),
+                        "Predicted category": result["predicted_class"],
+                        "Confidence (%)": round(result["confidence"] * 100, 2),
+                        "Review status": result["review_status"],
+                    }
+                    row.update(
+                        {
+                            f"Probability - {class_name} (%)": round(score * 100, 2)
+                            for class_name, score in zip(
+                                CLASS_NAMES, result["probabilities"]
+                            )
+                        }
+                    )
+                    csv_rows.append(row)
+                st.download_button(
+                    "Download batch results (CSV)",
+                    data=pd.DataFrame(csv_rows).to_csv(index=False).encode("utf-8-sig"),
+                    file_name="brain_mri_batch_predictions.csv",
+                    mime="text/csv",
+                    icon=":material/download:",
+                    key="download_batch_prediction_report",
+                    width="stretch",
+                )
+                user = st.session_state.get("authenticated_user")
+                saved_by_user = st.session_state.setdefault(
+                    "batch_saved_result_keys_by_user", {}
+                )
+                user_key = str(user["id"]) if user is not None else None
+                saved_keys = set(
+                    saved_by_user.get(user_key, []) if user_key is not None else []
+                )
+                result_keys = [
+                    hashlib.sha256(
+                        (
+                            result["filename"]
+                            + "|"
+                            + result["timestamp"]
+                            + "|"
+                            + ",".join(str(score) for score in result["probabilities"])
+                        ).encode("utf-8")
+                    ).hexdigest()
+                    for result in results
+                ]
+                saved_count = sum(key in saved_keys for key in result_keys)
+                if user is None:
+                    st.info("Sign in to save batch predictions to your private history.")
+                elif saved_count == len(results):
+                    st.success(
+                        f"All {saved_count} batch prediction(s) are saved to your history."
+                    )
+                else:
+                    st.caption(
+                        f"{saved_count} of {len(results)} batch prediction(s) saved."
+                    )
+                if st.button(
+                    "Save batch to history",
+                    icon=":material/bookmark_add:",
+                    type="primary",
+                    disabled=user is None or saved_count == len(results),
+                    key="save_batch_predictions_to_history",
+                    width="stretch",
+                ):
+                    updated_saved_keys = set(saved_keys)
+                    saved_now = 0
+                    save_errors = []
+                    for result, result_key in zip(results, result_keys):
+                        if result_key in updated_saved_keys:
+                            continue
+                        try:
+                            save_prediction(
+                                user_id=int(user["id"]),
+                                image_filename=result["filename"],
+                                predicted_category=result["predicted_class"],
+                                confidence=result["confidence"],
+                                probabilities=result["probabilities"],
+                                predicted_at=result["timestamp"],
+                                review_status=result["review_status"],
+                            )
+                        except (sqlite3.Error, ValueError, TypeError) as error:
+                            save_errors.append(f"{result['filename']}: {error}")
+                        else:
+                            updated_saved_keys.add(result_key)
+                            saved_now += 1
+                    saved_by_user[user_key] = sorted(updated_saved_keys)
+                    st.session_state["batch_saved_result_keys_by_user"] = saved_by_user
+                    if saved_now:
+                        st.success(
+                            f"Saved {saved_now} batch prediction(s) to your history."
+                        )
+                    for save_error in save_errors:
+                        st.error(f"Prediction could not be saved: {save_error}")
+                for result in results:
+                    with st.expander(
+                        f"{result['filename']} · {result['predicted_class']} "
+                        f"({result['confidence'] * 100:.2f}%)"
+                    ):
+                        st.caption(
+                            "Manually confirmed by the user; this is not "
+                            "automatic MRI verification."
+                        )
+                        st.dataframe(
+                            pd.DataFrame(
+                                {
+                                    "MRI category": CLASS_NAMES,
+                                    "Score (%)": [
+                                        round(value * 100, 2)
+                                        for value in result["probabilities"]
+                                    ],
+                                }
+                            ),
+                            hide_index=True,
+                            width="stretch",
+                        )
 
 
 def render_analysis() -> None:

@@ -1,10 +1,10 @@
 # Brain MRI Review Assistant
 
 An educational Streamlit prototype containing a saved TensorFlow / Keras CNN
-for four brain-MRI dataset categories. Single-image demonstration predictions
-are available after the user manually confirms that the upload is a brain MRI.
-The app does not automatically verify image type. It includes a home dashboard,
-MRI analysis, performance reporting, and project information.
+for four brain-MRI dataset categories. Single-image and batch demonstration
+predictions are available after the user manually confirms each image. The app
+does not automatically verify image type. It includes a home dashboard, MRI
+analysis, performance reporting, and project information.
 
 The sidebar has exactly three pages: **Home**, **MRI Analysis**, and
 **About Project**. Home is publicly accessible; sign-in is required for MRI
@@ -60,10 +60,11 @@ beneath the app with a blue overlay to keep text readable.
 The Home dashboard shows available dataset and model metrics, a private saved
 prediction count for signed-in users, and quick links to analysis and project
 information. The app also provides persistent per-user prediction history and
-CSV export, category descriptions, batch upload preview, and a sidebar dark
-theme toggle. Batch uploads are not scored; use the single-image workflow to
-confirm and analyze one image at a time. Uploaded image files are not written
-to disk.
+CSV export, category descriptions, multi-image upload and analysis, and a
+sidebar dark theme toggle. Batch files are individually previewed and confirmed;
+only readable, confirmed images are scored together. Batch results are not
+automatically saved to prediction history, and uploaded image files are not
+written to disk.
 The About page includes a split-composition chart and CSV export built from the
 saved training/validation/test manifest.
 Signed-in users can open **My profile** in the sidebar to update their name,
